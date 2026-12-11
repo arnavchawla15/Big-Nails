@@ -1,0 +1,264 @@
+{
+  "business": {
+    "name": "BIG NAILS",
+    "tagline": "A Nail Art & Make-Up Studio by NS Exclusive Nail Studio",
+    "fullName": "BIG NAILS, \"A Nail Art & Make-Up Studio by NS Exclusive Nail Studio\"",
+    "category": "Nail salon",
+    "address": "Shop No LG 54, KW Delhi-6 Mall, NH58 Bypass, Vikas Nagar, Raj Nagar Extension, Ghaziabad, UP 201017",
+    "streetAddress": "Shop No LG 54, KW Delhi-6 Mall, NH58 Bypass, Vikas Nagar, Raj Nagar Extension",
+    "city": "Ghaziabad",
+    "state": "UP",
+    "postalCode": "201017",
+    "country": "IN",
+    "landmark": "KW Delhi-6 Mall",
+    "phone": "+91 83684 45100",
+    "phoneHref": "tel:+918368445100",
+    "whatsappNumber": "918368445100",
+    "whatsappDefaultMessage": "Hi BIG NAILS, I would like to book an appointment.",
+    "hours": "Mon-Sun, 10:00 AM to 10:00 PM",
+    "openTime24": 10,
+    "closeTime24": 22,
+    "timezone": "Asia/Kolkata",
+    "rating": 5.0,
+    "reviewCount": 416,
+    "payments": ["Google Pay", "NFC mobile payments"],
+    "googleBusinessUrl": "https://business.google.com/v/big-nails/05134264382567519075/09e9/_?caid=24391991222&agid=201134121309",
+    "directionsUrl": "https://www.google.com/maps/search/?api=1&query=BIG+NAILS+Shop+No+LG+54+KW+Delhi-6+Mall+Raj+Nagar+Extension+Ghaziabad+UP+201017",
+    "mapEmbedQuery": "BIG+NAILS+KW+Delhi-6+Mall+Raj+Nagar+Extension+Ghaziabad",
+    "instagramHandle": "",
+    "instagramUrl": ""
+  },
+  "analytics": {
+    "gaMeasurementId": ""
+  },
+  "offerBanner": {
+    "enabled": false,
+    "text": ""
+  },
+  "navigation": [
+    { "label": "Home", "href": "/" },
+    { "label": "Services", "href": "/services" },
+    { "label": "Gallery", "href": "/gallery" },
+    { "label": "Bridal", "href": "/bridal" },
+    { "label": "Contact", "href": "/contact" }
+  ],
+  "ui": {
+    "bookWhatsAppLabel": "Book on WhatsApp",
+    "callLabel": "Call +91 83684 45100",
+    "directionsLabel": "Get directions",
+    "openNowLabel": "Open now",
+    "closedNowLabel": "Closed now",
+    "menuLabel": "Menu",
+    "closeMenuLabel": "Close menu"
+  },
+  "seo": {
+    "titleTemplate": "%s | BIG NAILS — Raj Nagar Extension, Ghaziabad",
+    "ogImage": "/images/og-preview.svg",
+    "pages": {
+      "home": {
+        "title": "Nail Extensions, Nail Art & Make-Up Studio in Raj Nagar Extension, Ghaziabad",
+        "description": "BIG NAILS, A Nail Art & Make-Up Studio by NS Exclusive Nail Studio at KW Delhi-6 Mall, Raj Nagar Extension, Ghaziabad. 5.0 rated from 416 Google reviews. Book on WhatsApp."
+      },
+      "services": {
+        "title": "Nail Extensions, Acrylic Nails, Eyelashes & Make-Up Services",
+        "description": "Explore nail extensions, acrylic nails, manicures, nail art, custom nail sets, eyelashes, make-up and hair, and bridal make-up at BIG NAILS in Raj Nagar Extension, Ghaziabad."
+      },
+      "gallery": {
+        "title": "Nail Art & Bridal Nails Gallery",
+        "description": "Browse nail extensions, nail art, bridal nails, festive nails, and custom sets by BIG NAILS at KW Delhi-6 Mall, Raj Nagar Extension, Ghaziabad."
+      },
+      "bridal": {
+        "title": "Bridal Nails & Bridal Make-Up in Ghaziabad",
+        "description": "Book bridal nails, custom bridal sets, eyelashes, and bridal make-up at BIG NAILS in Raj Nagar Extension, Ghaziabad. Enquire on WhatsApp."
+      },
+      "contact": {
+        "title": "Visit BIG NAILS at KW Delhi-6 Mall, Raj Nagar Extension",
+        "description": "Find BIG NAILS at Shop No LG 54, KW Delhi-6 Mall, Raj Nagar Extension, Ghaziabad. Open Mon-Sun, 10:00 AM to 10:00 PM. Call +91 83684 45100 or book on WhatsApp."
+      }
+    }
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "5.0 ★ · 416 Google Reviews · KW Delhi-6 Mall",
+      "heading": "Nail Art & Make-Up Studio in Raj Nagar Extension",
+      "subheading": "A Nail Art & Make-Up Studio by NS Exclusive Nail Studio. Extensions, custom sets, eyelashes, and bridal make-up.",
+      "primaryCta": "Book on WhatsApp",
+      "secondaryCta": "View Gallery",
+      "heroImage": {
+        "src": "/images/studio/pink-heart-nail-art-extensions.png",
+        "alt": "Pink square nail extensions with heart nail art and silver glitter by BIG NAILS in Raj Nagar Extension, Ghaziabad"
+      }
+    },
+    "highlights": {
+      "heading": "Services",
+      "subheading": "Nail care, custom designs, and bridal make-up in one studio.",
+      "ctaLabel": "View all services",
+      "bookLabel": "Book",
+      "featuredIds": ["nail-extensions", "nail-art", "custom-nail-sets", "bridal-makeup"]
+    },
+    "galleryPreview": {
+      "heading": "Recent Work",
+      "ctaLabel": "Open gallery",
+      "count": 3
+    },
+    "reviews": {
+      "heading": "Verified on Google",
+      "summary": "416 client reviews on Google Business Profile — trusted in Raj Nagar Extension for nail extensions, custom nail art, and bridal make-up.",
+      "ctaLabel": "Read reviews on Google",
+      "studioImage": {
+        "src": "/images/studio/big-nails-award-recognition.jpg",
+        "alt": "BIG NAILS studio recognition at India Glory Awards"
+      },
+      "items": []
+    },
+    "visit": {
+      "heading": "Visit the Studio",
+      "note": "Walk-ins welcome or book ahead on WhatsApp.",
+      "addressLabel": "Address",
+      "hoursLabel": "Hours",
+      "paymentsLabel": "Payments"
+    }
+  },
+  "services": {
+    "showPrices": false,
+    "heading": "Our Services",
+    "subheading": "Tap Book on any service to open a prefilled WhatsApp message with our studio.",
+    "categories": [
+      {
+        "id": "nail-extensions",
+        "name": "Nail Extensions",
+        "description": "Custom-shaped, long-lasting nail extensions tailored to your style.",
+        "price": "",
+        "whatsappMessage": "Hi BIG NAILS, I would like to book Nail Extensions."
+      },
+      {
+        "id": "acrylic-nails",
+        "name": "Acrylic Nails",
+        "description": "Durable acrylic nail enhancements with clean structure and finish.",
+        "price": "",
+        "whatsappMessage": "Hi BIG NAILS, I would like to book Acrylic Nails."
+      },
+      {
+        "id": "manicures",
+        "name": "Manicures",
+        "description": "Careful cuticle work, shaping, and polish for healthy hands and nails.",
+        "price": "",
+        "whatsappMessage": "Hi BIG NAILS, I would like to book a Manicure."
+      },
+      {
+        "id": "nail-art",
+        "name": "Nail Art",
+        "description": "Design-led nail art — bring your inspiration or choose a studio look.",
+        "price": "",
+        "whatsappMessage": "Hi BIG NAILS, I would like to book Nail Art."
+      },
+      {
+        "id": "custom-nail-sets",
+        "name": "Custom Nail Sets",
+        "description": "Bespoke custom nail sets designed around your outfit and occasion.",
+        "price": "",
+        "whatsappMessage": "Hi BIG NAILS, I would like to book a Custom Nail Set."
+      },
+      {
+        "id": "eyelashes",
+        "name": "Eyelashes",
+        "description": "Eyelash services for subtle everyday lift or full event glamour.",
+        "price": "",
+        "whatsappMessage": "Hi BIG NAILS, I would like to book Eyelashes."
+      },
+      {
+        "id": "makeup-and-hair",
+        "name": "Make-Up and Hair",
+        "description": "Complete make-up and hair styling for parties, shoots, and celebrations.",
+        "price": "",
+        "whatsappMessage": "Hi BIG NAILS, I would like to book Make-Up and Hair."
+      },
+      {
+        "id": "bridal-makeup",
+        "name": "Bridal Make-Up",
+        "description": "Bridal make-up and coordinated bridal nail services in one studio.",
+        "price": "",
+        "whatsappMessage": "Hi BIG NAILS, I would like to enquire about Bridal Make-Up."
+      }
+    ]
+  },
+  "gallery": {
+    "heading": "Studio Portfolio",
+    "subheading": "Recent nail extensions, nail art, festive, and bridal sets from our studio. Tap any look to view or book.",
+    "categories": ["All", "Extensions", "Nail art", "Bridal", "Festive", "Custom"],
+    "items": [
+      {
+        "id": "bridal-1",
+        "title": "Bridal Maroon & Gold French",
+        "category": "Bridal",
+        "src": "/images/studio/bridal-maroon-gold-french-nails.png",
+        "alt": "Bridal almond nail extensions with maroon and gold glitter French tips and 3D floral art at BIG NAILS"
+      },
+      {
+        "id": "festive-1",
+        "title": "Maroon & Gold Botanical Set",
+        "category": "Festive",
+        "src": "/images/studio/festive-maroon-gold-botanical-nails.png",
+        "alt": "Deep maroon and champagne gold glitter almond nails with leaf art at BIG NAILS Ghaziabad"
+      },
+      {
+        "id": "custom-1",
+        "title": "Custom Bridal Initials & Glitter",
+        "category": "Custom",
+        "src": "/images/studio/bridal-custom-initials-glitter-nails.png",
+        "alt": "Custom bridal nail extensions with silver glitter tips, initials, and heart gem at BIG NAILS"
+      },
+      {
+        "id": "ext-1",
+        "title": "Blush Heart & Glitter Extensions",
+        "category": "Extensions",
+        "src": "/images/studio/pink-heart-nail-art-extensions.png",
+        "alt": "Blush pink square nail extensions with heart nail art and silver glitter at BIG NAILS"
+      },
+      {
+        "id": "art-1",
+        "title": "Pink & White Swirl Nail Art",
+        "category": "Nail art",
+        "src": "/images/studio/pink-swirl-nail-art.jpg",
+        "alt": "Soft pink and white swirl nail art with subtle shimmer at BIG NAILS Raj Nagar Extension"
+      }
+    ]
+  },
+  "bridal": {
+    "heading": "Bridal Nails & Make-Up",
+    "subheading": "Bridal nails, custom nail sets, eyelashes, and bridal make-up under one roof at KW Delhi-6 Mall.",
+    "galleryImages": [
+      {
+        "src": "/images/studio/bridal-maroon-gold-french-nails.png",
+        "alt": "Bridal almond nail extensions with maroon and gold glitter French tips by BIG NAILS"
+      },
+      {
+        "src": "/images/studio/bridal-custom-initials-glitter-nails.png",
+        "alt": "Custom bridal nail extensions with initials and silver glitter tips by BIG NAILS"
+      }
+    ],
+    "highlights": [
+      {
+        "title": "Bridal Nails & Custom Sets",
+        "description": "Coordinated bridal nail extensions and custom sets matched to your bridal attire."
+      },
+      {
+        "title": "Bridal Make-Up & Hair",
+        "description": "Complete bridal make-up and hair styling tailored for your ceremony and photography."
+      },
+      {
+        "title": "Eyelashes",
+        "description": "Lash enhancements to complete your bridal look."
+      }
+    ],
+    "enquiryForm": {
+      "heading": "Bridal Enquiry",
+      "subheading": "Send your event date and requirements directly to our studio on WhatsApp.",
+      "submitLabel": "Send Enquiry on WhatsApp"
+    }
+  },
+  "contact": {
+    "heading": "Contact & Location",
+    "subheading": "Visit us inside KW Delhi-6 Mall, Raj Nagar Extension, or tap below to call or message on WhatsApp."
+  }
+}

@@ -1,0 +1,68 @@
+---
+import content from '../data/content.json';
+import { buildWhatsAppUrl } from '../utils/studio';
+
+const whatsappHref = buildWhatsAppUrl();
+---
+
+<footer class="mt-auto border-t border-[var(--color-blush-200)] bg-white/80">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3">
+    <div class="space-y-2">
+      <p class="font-display text-2xl font-bold text-[var(--color-espresso)]">
+        {content.business.name}
+      </p>
+      <p class="text-sm text-[var(--color-cocoa)]">
+        {content.business.tagline}
+      </p>
+      <p class="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-blush-50)] px-3 py-1 text-xs font-semibold text-[var(--color-rose-700)]">
+        <span aria-hidden="true">★</span>
+        <span>{content.business.rating.toFixed(1)} from {content.business.reviewCount} Google reviews</span>
+      </p>
+    </div>
+
+    <div class="space-y-2 text-sm text-[var(--color-cocoa)]">
+      <h2 class="font-sans text-xs font-bold tracking-wider uppercase text-[var(--color-espresso)]">
+        Visit &amp; Hours
+      </h2>
+      <p>{content.business.address}</p>
+      <p class="font-medium text-[var(--color-espresso)]">{content.business.hours}</p>
+      <p class="text-xs">Payments: {content.business.payments.join(', ')}</p>
+    </div>
+
+    <div class="space-y-3 text-sm">
+      <h2 class="font-sans text-xs font-bold tracking-wider uppercase text-[var(--color-espresso)]">
+        Quick Actions
+      </h2>
+      <div class="flex flex-wrap gap-2.5">
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track="whatsapp_footer"
+          class="inline-flex min-h-[44px] items-center rounded-full bg-[var(--color-whatsapp)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-whatsapp-hover)]"
+        >
+          {content.ui.bookWhatsAppLabel}
+        </a>
+        <a
+          href={content.business.phoneHref}
+          data-track="call_footer"
+          class="inline-flex min-h-[44px] items-center rounded-full border border-[var(--color-blush-200)] bg-white px-4 py-2 text-sm font-semibold text-[var(--color-espresso)] transition-colors hover:bg-[var(--color-blush-50)]"
+        >
+          {content.business.phone}
+        </a>
+        <a
+          href={content.business.directionsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track="directions_footer"
+          class="inline-flex min-h-[44px] items-center rounded-full border border-[var(--color-blush-200)] bg-white px-4 py-2 text-sm font-semibold text-[var(--color-espresso)] transition-colors hover:bg-[var(--color-blush-50)]"
+        >
+          {content.ui.directionsLabel}
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-[var(--color-blush-100)] px-4 py-4 text-center text-xs text-[var(--color-cocoa)]">
+    {content.business.fullName} · {content.business.city}, {content.business.state} {content.business.postalCode}
+  </div>
+</footer>

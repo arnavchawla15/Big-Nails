@@ -1,0 +1,106 @@
+---
+import content from '../data/content.json';
+import { isCurrentPath } from '../utils/studio';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+---
+
+{content.offerBanner.enabled && content.offerBanner.text && (
+  <div class="bg-[var(--color-espresso)] text-[var(--color-cream)] text-center text-xs sm:text-sm py-2 px-4 font-medium">
+    {content.offerBanner.text}
+  </div>
+)}
+
+<header class="sticky top-0 z-40 border-b border-[var(--color-blush-200)]/70 bg-[var(--color-cream)]/90 backdrop-blur-md">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a
+      href="/"
+      class="flex min-h-[44px] items-center rounded-xl py-1 transition-opacity hover:opacity-85"
+    >
+      <img
+        src="/images/bignailsbyns-logo.png"
+        alt={content.business.fullName}
+        width="168"
+        height="58"
+        class="h-10 w-auto object-contain sm:h-12"
+      />
+    </a>
+
+    <nav aria-label="Primary" class="flex items-center">
+      <!-- Desktop inline navigation -->
+      <ul class="hidden items-center gap-1 md:flex">
+        {content.navigation.map((item) => {
+          const active = isCurrentPath(currentPath, item.href);
+          return (
+            <li>
+              <a
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'inline-flex min-h-[44px] items-center rounded-full px-4 text-sm font-medium transition-colors',
+                  active
+                    ? 'bg-[var(--color-blush-100)] font-semibold text-[var(--color-rose-700)] ring-1 ring-[var(--color-blush-200)]'
+                    : 'text-[var(--color-espresso)] hover:bg-[var(--color-blush-50)] hover:text-[var(--color-rose-700)]',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+
+      <!-- Mobile popover menu trigger -->
+      <button
+        type="button"
+        popovertarget="mobile-site-menu"
+        popovertargetaction="toggle"
+        aria-controls="mobile-site-menu"
+        class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full border border-[var(--color-blush-200)] bg-white px-4 text-sm font-semibold text-[var(--color-espresso)] shadow-xs transition-colors hover:bg-[var(--color-blush-50)] md:hidden"
+      >
+        <svg
+          aria-hidden="true"
+          class="h-5 w-5 text-[var(--color-rose-700)]"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <span>{content.ui.menuLabel}</span>
+      </button>
+
+      <!-- Mobile popover menu -->
+      <ul id="mobile-site-menu" popover="auto" class="mobile-nav-popover md:hidden">
+        {content.navigation.map((item) => {
+          const active = isCurrentPath(currentPath, item.href);
+          return (
+            <li>
+              <a
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-base font-medium transition-colors',
+                  active
+                    ? 'bg-[var(--color-blush-100)] font-semibold text-[var(--color-rose-700)]'
+                    : 'text-[var(--color-espresso)] hover:bg-[var(--color-blush-50)]',
+                ]}
+              >
+                <span>{item.label}</span>
+                {active && (
+                  <span aria-hidden="true" class="h-2 w-2 rounded-full bg-[var(--color-rose-600)]" />
+                )}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import content from '../data/content.json';
+import { buildWhatsAppUrl } from '../utils/studio';
+
+const seo = content.seo.pages.contact;
+const whatsappHref = buildWhatsAppUrl();
+const mapEmbedUrl = `https://maps.google.com/maps?q=${content.business.mapEmbedQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+---
+
+<BaseLayout title={seo.title} description={seo.description}>
+  <section class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-16">
+    <div class="max-w-2xl space-y-2.5" data-reveal>
+      <p class="text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-rose-700)]">
+        {content.business.name} · {content.business.landmark}
+      </p>
+      <h1 class="text-4xl font-bold tracking-tight text-[var(--color-espresso)] sm:text-5xl">
+        {content.contact.heading}
+      </h1>
+      <p class="text-sm leading-relaxed text-[var(--color-cocoa)] sm:text-base">
+        {content.contact.subheading}
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-6 lg:grid-cols-12 lg:items-start" data-reveal>
+      <!-- Studio Details Card -->
+      <div class="space-y-6 rounded-3xl border border-[var(--color-blush-200)] bg-white p-6 sm:p-8 lg:col-span-5">
+        <div class="space-y-1">
+          <h2 class="font-display text-2xl font-bold text-[var(--color-espresso)] sm:text-3xl">
+            {content.business.name}
+          </h2>
+          <p class="text-sm text-[var(--color-cocoa)]">
+            {content.business.tagline}
+          </p>
+        </div>
+
+        <dl class="space-y-5 border-t border-[var(--color-blush-100)] pt-5 text-sm">
+          <div>
+            <dt class="text-xs font-bold tracking-wider uppercase text-[var(--color-rose-700)]">
+              Address &amp; Landmark
+            </dt>
+            <dd class="mt-1 leading-relaxed text-[var(--color-espresso)]">
+              {content.business.address}
+            </dd>
+          </div>
+
+          <div>
+            <dt class="text-xs font-bold tracking-wider uppercase text-[var(--color-rose-700)]">
+              Hours
+            </dt>
+            <dd class="mt-1 flex flex-wrap items-center gap-2 text-[var(--color-espresso)]">
+              <span>{content.business.hours}</span>
+              <span class="rounded-full bg-[var(--color-blush-100)] px-2.5 py-0.5 text-xs font-semibold text-[var(--color-rose-700)]">
+                <span
+                  data-open-status
+                  data-open-label={content.ui.openNowLabel}
+                  data-closed-label={content.ui.closedNowLabel}
+                >
+                  {content.ui.openNowLabel}
+                </span>
+              </span>
+            </dd>
+          </div>
+
+          <div>
+            <dt class="text-xs font-bold tracking-wider uppercase text-[var(--color-rose-700)]">
+              Phone &amp; WhatsApp
+            </dt>
+            <dd class="mt-1 font-semibold text-[var(--color-espresso)]">
+              {content.business.phone}
+            </dd>
+          </div>
+
+          <div>
+            <dt class="text-xs font-bold tracking-wider uppercase text-[var(--color-rose-700)]">
+              Payments
+            </dt>
+            <dd class="mt-1 text-[var(--color-cocoa)]">
+              {content.business.payments.join(', ')}
+            </dd>
+          </div>
+        </dl>
+
+        <div class="flex flex-col gap-3 border-t border-[var(--color-blush-100)] pt-5">
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="whatsapp_contact"
+            class="interactive-lift inline-flex min-h-[48px] items-center justify-center rounded-full bg-[var(--color-whatsapp)] px-6 py-3 text-sm font-semibold text-white hover:bg-[var(--color-whatsapp-hover)]"
+          >
+            {content.ui.bookWhatsAppLabel}
+          </a>
+
+          <div class="grid gap-3 sm:grid-cols-2">
+            <a
+              href={content.business.phoneHref}
+              data-track="call_contact"
+              class="interactive-lift inline-flex min-h-[44px] items-center justify-center rounded-full border border-[var(--color-blush-200)] bg-white px-4 py-2.5 text-sm font-semibold text-[var(--color-espresso)] hover:bg-[var(--color-blush-50)]"
+            >
+              Tap to Call
+            </a>
+            <a
+              href={content.business.directionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track="directions_contact"
+              class="interactive-lift inline-flex min-h-[44px] items-center justify-center rounded-full bg-[var(--color-espresso)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--color-rose-700)]"
+            >
+              {content.ui.directionsLabel}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Google Map Embed -->
+      <div class="overflow-hidden rounded-3xl border border-[var(--color-blush-200)] bg-[var(--color-blush-50)] lg:col-span-7">
+        <iframe
+          title={`Google Map for ${content.business.name} at ${content.business.landmark}`}
+          src={mapEmbedUrl}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="h-80 w-full border-0 sm:h-[30rem]"
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

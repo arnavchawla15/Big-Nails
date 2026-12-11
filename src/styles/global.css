@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-cream: #fdf8f6;
+  --color-blush-50: #fbf2ef;
+  --color-blush-100: #f5e1dc;
+  --color-blush-200: #ebc7be;
+  --color-rose-500: #c47d72;
+  --color-rose-600: #a65c51;
+  --color-rose-700: #87443a;
+  --color-espresso: #2a1f1d;
+  --color-cocoa: #6e524d;
+  --color-whatsapp: #16803c;
+  --color-whatsapp-hover: #126831;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-cream);
+    color: var(--color-espresso);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-rose-600);
+    outline-offset: 3px;
+  }
+}
+
+/* Cross-document view transitions (progressive enhancement) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: 220ms cubic-bezier(0.4, 0, 1, 1) both page-fade-out;
+  }
+
+  ::view-transition-new(root) {
+    animation: 260ms cubic-bezier(0, 0, 0.2, 1) both page-fade-in;
+  }
+
+  @keyframes page-fade-out {
+    to {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+
+  @keyframes page-fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+
+/* Native popover fallback hiding before polyfill loads */
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+/* Mobile navigation popover with discrete entry/exit animation */
+.mobile-nav-popover {
+  inset: auto;
+  inset-block-start: 4.5rem;
+  inset-inline-end: 1rem;
+  inline-size: min(85dvw, 20rem);
+  max-inline-size: calc(100dvw - 2rem);
+  margin: 0;
+  border-radius: 1.25rem;
+  border: 1px solid var(--color-blush-200);
+  background-color: #ffffff;
+  box-shadow: 0 20px 45px -12px rgb(42 31 29 / 0.18);
+  padding: 0.75rem;
+}
+
+.mobile-nav-popover::backdrop {
+  background: rgb(42 31 29 / 0.28);
+  backdrop-filter: blur(2px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-nav-popover {
+    opacity: 0;
+    translate: 0 -8px;
+    transition:
+      opacity 0.2s ease-out,
+      translate 0.2s ease-out,
+      display,
+      overlay;
+    transition-behavior: allow-discrete;
+  }
+
+  .mobile-nav-popover:is(:popover-open, .\:popover-open) {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .mobile-nav-popover:is(:popover-open, .\:popover-open) {
+      opacity: 0;
+      translate: 0 -8px;
+    }
+  }
+}
+
+/* Smooth scroll-reveal (opt-in only when JS + no-preference are active) */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready [data-reveal] {
+    opacity: 0;
+    translate: 0 16px;
+    transition:
+      opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+      translate 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal-ready [data-reveal].is-visible {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .interactive-lift {
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .interactive-lift:hover {
+    transform: translateY(-2px);
+  }
+
+  .interactive-lift:active {
+    transform: translateY(0) scale(0.985);
+  }
+}
+
+/* Modal dialog scroll containment and smooth entry/exit */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(42 31 29 / 0.55);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.lightbox-dialog {
+    opacity: 0;
+    transform: scale(0.97);
+    transition:
+      opacity 0.22s ease-out,
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      display,
+      overlay;
+    transition-behavior: allow-discrete;
+  }
+
+  dialog.lightbox-dialog[open] {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  @starting-style {
+    dialog.lightbox-dialog[open] {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+}
+
+/* Accessible form validation & visually-hidden utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.studio-input {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+}
+
+.studio-input:user-invalid,
+.studio-input[aria-invalid='true'] {
+  border-color: #b91c1c;
+}
+
+.studio-error {
+  display: none;
+  color: #b91c1c;
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.studio-input:user-invalid + .studio-error,
+.studio-input[aria-invalid='true'] + .studio-error {
+  display: block;
+}

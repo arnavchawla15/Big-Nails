@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import content from '../data/content.json';
+import { buildWhatsAppUrl } from '../utils/studio';
+
+const seo = content.seo.pages.services;
+
+const groupMap: Record<string, string> = {
+  'nail-extensions': 'Nails',
+  'acrylic-nails': 'Nails',
+  'manicures': 'Nails',
+  'nail-art': 'Nails',
+  'custom-nail-sets': 'Nails',
+  'eyelashes': 'Lashes & Make-Up',
+  'makeup-and-hair': 'Lashes & Make-Up',
+  'bridal-makeup': 'Bridal',
+};
+
+const groups = ['All', 'Nails', 'Lashes & Make-Up', 'Bridal'];
+---
+
+<BaseLayout title={seo.title} description={seo.description}>
+  <section class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-16">
+    <div class="max-w-2xl space-y-2.5" data-reveal>
+      <p class="text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-rose-700)]">
+        {content.business.name} · {content.business.landmark}
+      </p>
+      <h1 class="text-4xl font-bold tracking-tight text-[var(--color-espresso)] sm:text-5xl">
+        {content.services.heading}
+      </h1>
+      <p class="text-sm leading-relaxed text-[var(--color-cocoa)] sm:text-base">
+        {content.services.subheading}
+      </p>
+    </div>
+
+    <!-- Interactive Group Filter -->
+    <div
+      class="mt-6 flex gap-2 overflow-x-auto pb-2 sm:mt-8 sm:flex-wrap sm:overflow-visible sm:pb-0"
+      role="group"
+      aria-label="Filter services by group"
+      data-reveal
+    >
+      {groups.map((group, index) => (
+        <button
+          type="button"
+          data-service-filter={group}
+          aria-pressed={index === 0 ? 'true' : 'false'}
+          class:list={[
+            'min-h-[44px] shrink-0 cursor-pointer rounded-full px-4 py-2 text-sm font-medium transition-colors sm:px-5',
+            index === 0
+              ? 'bg-[var(--color-espresso)] text-white'
+              : 'border border-[var(--color-blush-200)] bg-white text-[var(--color-espresso)] hover:bg-[var(--color-blush-50)]',
+          ]}
+        >
+          {group}
+        </button>
+      ))}
+    </div>
+
+    <!-- Services Card Grid -->
+    <div
+      class="mt-6 grid gap-4 sm:mt-8 sm:grid-cols-2 lg:grid-cols-3"
+      data-reveal
+    >
+      {content.services.categories.map((service) => {
+        const group = groupMap[service.id] ?? 'Nails';
+        const waHref = buildWhatsAppUrl(service.whatsappMessage);
+        return (
+          <article
+            data-service-card
+            data-group={group}
+            class="interactive-lift flex flex-col justify-between rounded-2xl border border-[var(--color-blush-200)] bg-white p-5 transition-colors hover:border-[var(--color-rose-500)] sm:p-6"
+          >
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold tracking-wider uppercase text-[var(--color-rose-700)]">
+                  {group}
+                </span>
+                {content.services.showPrices && service.price && (
+                  <span class="text-sm font-semibold text-[var(--color-espresso)]">
+                    {service.price}
+                  </span>
+                )}
+              </div>
+              <h2 class="font-display text-2xl font-bold text-[var(--color-espresso)]">
+                {service.name}
+              </h2>
+              <p class="text-sm leading-relaxed text-[var(--color-cocoa)]">
+                {service.description}
+              </p>
+            </div>
+
+            <div class="mt-5 border-t border-[var(--color-blush-100)] pt-4">
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track={`whatsapp_service_${service.id}`}
+                class="inline-flex min-h-[44px] w-full items-center justify-between rounded-xl bg-[var(--color-blush-50)] px-4 py-2.5 text-sm font-semibold text-[var(--color-espresso)] transition-colors hover:bg-[var(--color-whatsapp)] hover:text-white"
+              >
+                <span>{content.ui.bookWhatsAppLabel}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <!-- Bottom Studio Note & Bridal Link -->
+    <div
+      class="mt-8 flex flex-col justify-between gap-4 rounded-2xl border border-[var(--color-blush-200)] bg-[var(--color-blush-50)]/60 p-5 sm:mt-10 sm:flex-row sm:items-center sm:rounded-3xl sm:p-8"
+      data-reveal
+    >
+      <div class="space-y-1">
+        <p class="font-display text-2xl font-bold text-[var(--color-espresso)]">
+          Planning a wedding or event?
+        </p>
+        <p class="text-sm text-[var(--color-cocoa)]">
+          Payments accepted: {content.business.payments.join(', ')}. Open {content.business.hours}.
+        </p>
+      </div>
+      <a
+        href="/bridal"
+        class="interactive-lift inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full bg-[var(--color-espresso)] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[var(--color-rose-700)]"
+      >
+        Explore Bridal →
+      </a>
+    </div>
+  </section>
+
+  <script>
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-service-filter]'));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-service-card]'));
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.serviceFilter || 'All';
+        buttons.forEach((b) => {
+          const active = b.dataset.serviceFilter === selected;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('bg-[var(--color-espresso)]', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('border', !active);
+          b.classList.toggle('border-[var(--color-blush-200)]', !active);
+          b.classList.toggle('bg-white', !active);
+          b.classList.toggle('text-[var(--color-espresso)]', !active);
+        });
+
+        cards.forEach((card) => {
+          const match = selected === 'All' || card.dataset.group === selected;
+          card.hidden = !match;
+        });
+      });
+    });
+  </script>
+</BaseLayout>

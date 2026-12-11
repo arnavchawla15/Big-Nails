@@ -1,0 +1,330 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import content from '../data/content.json';
+import { buildWhatsAppUrl } from '../utils/studio';
+
+const seo = content.seo.pages.home;
+const hero = content.home.hero;
+const whatsappHeroHref = buildWhatsAppUrl();
+
+const featuredServices = content.services.categories.filter((service) =>
+  content.home.highlights.featuredIds.includes(service.id)
+);
+const previewGallery = content.gallery.items.slice(0, content.home.galleryPreview.count);
+const mapEmbedUrl = `https://maps.google.com/maps?q=${content.business.mapEmbedQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+---
+
+<BaseLayout title={seo.title} description={seo.description}>
+  <!-- Hero -->
+  <section class="mx-auto max-w-6xl px-4 pt-8 pb-14 sm:px-6 sm:pt-14 sm:pb-20">
+    <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="space-y-6 lg:col-span-7" data-reveal>
+        <p class="text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-rose-700)]">
+          {hero.eyebrow}
+        </p>
+
+        <h1 class="text-4xl leading-[1.08] font-bold tracking-tight text-[var(--color-espresso)] sm:text-5xl lg:text-6xl">
+          {hero.heading}
+        </h1>
+
+        <p class="max-w-xl text-base leading-relaxed text-[var(--color-cocoa)] sm:text-lg">
+          {hero.subheading}
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href={whatsappHeroHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="whatsapp_hero"
+            class="interactive-lift inline-flex min-h-[48px] items-center justify-center rounded-full bg-[var(--color-whatsapp)] px-7 py-3 text-sm font-semibold text-white hover:bg-[var(--color-whatsapp-hover)] sm:text-base"
+          >
+            {hero.primaryCta}
+          </a>
+          <a
+            href="/gallery"
+            class="interactive-lift inline-flex min-h-[48px] items-center justify-center rounded-full border border-[var(--color-blush-200)] bg-white px-7 py-3 text-sm font-semibold text-[var(--color-espresso)] hover:border-[var(--color-rose-500)] hover:bg-[var(--color-blush-50)] sm:text-base"
+          >
+            {hero.secondaryCta}
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[var(--color-blush-200)]/70 pt-5 text-xs text-[var(--color-cocoa)] sm:text-sm">
+          <span class="inline-flex items-center gap-2 font-semibold text-[var(--color-espresso)]">
+            <span class="h-2 w-2 rounded-full bg-[var(--color-whatsapp)]" aria-hidden="true"></span>
+            <span
+              data-open-status
+              data-open-label={content.ui.openNowLabel}
+              data-closed-label={content.ui.closedNowLabel}
+            >
+              {content.ui.openNowLabel}
+            </span>
+          </span>
+          <span aria-hidden="true" class="text-[var(--color-blush-200)]">·</span>
+          <span>{content.business.hours}</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5" data-reveal>
+        <div class="group overflow-hidden rounded-3xl border border-[var(--color-blush-200)] bg-[var(--color-blush-50)]">
+          <img
+            src={hero.heroImage.src}
+            alt={hero.heroImage.alt}
+            width="900"
+            height="900"
+            loading="eager"
+            fetchpriority="high"
+            class="aspect-square w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02] lg:aspect-[4/5]"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Highlights -->
+  <section class="border-t border-[var(--color-blush-200)]/70 bg-white/60 py-14 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end" data-reveal>
+        <div>
+          <h2 class="text-3xl font-bold text-[var(--color-espresso)] sm:text-4xl">
+            {content.home.highlights.heading}
+          </h2>
+          <p class="mt-2 max-w-xl text-sm text-[var(--color-cocoa)] sm:text-base">
+            {content.home.highlights.subheading}
+          </p>
+        </div>
+        <a
+          href="/services"
+          class="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[var(--color-rose-700)] transition-colors hover:text-[var(--color-espresso)]"
+        >
+          <span>{content.home.highlights.ctaLabel}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="mt-8 grid gap-4 sm:grid-cols-2" data-reveal>
+        {featuredServices.map((service) => (
+          <article class="interactive-lift flex flex-col justify-between rounded-2xl border border-[var(--color-blush-200)] bg-white p-5 transition-colors hover:border-[var(--color-rose-500)] sm:p-6">
+            <div class="space-y-1.5">
+              <h3 class="text-2xl font-bold text-[var(--color-espresso)]">
+                {service.name}
+              </h3>
+              <p class="text-sm leading-relaxed text-[var(--color-cocoa)]">
+                {service.description}
+              </p>
+            </div>
+            <div class="mt-5 border-t border-[var(--color-blush-100)] pt-3.5">
+              <a
+                href={buildWhatsAppUrl(service.whatsappMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track={`whatsapp_home_${service.id}`}
+                class="inline-flex min-h-[44px] w-full items-center justify-between rounded-xl bg-[var(--color-blush-50)] px-4 py-2 text-sm font-semibold text-[var(--color-espresso)] transition-colors hover:bg-[var(--color-whatsapp)] hover:text-white"
+              >
+                <span>{content.home.highlights.bookLabel} on WhatsApp</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Work Preview -->
+  <section class="py-14 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end" data-reveal>
+        <h2 class="text-3xl font-bold text-[var(--color-espresso)] sm:text-4xl">
+          {content.home.galleryPreview.heading}
+        </h2>
+        <a
+          href="/gallery"
+          class="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[var(--color-rose-700)] transition-colors hover:text-[var(--color-espresso)]"
+        >
+          <span>{content.home.galleryPreview.ctaLabel}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="mt-8 grid gap-6 sm:grid-cols-3" data-reveal>
+        {previewGallery.map((item) => (
+          <a href="/gallery" class="group block space-y-3">
+            <div class="overflow-hidden rounded-2xl border border-[var(--color-blush-200)] bg-[var(--color-blush-50)]">
+              <img
+                src={item.src}
+                alt={item.alt}
+                width="800"
+                height="800"
+                loading="lazy"
+                class="aspect-square w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              />
+            </div>
+            <div class="flex items-baseline justify-between gap-2 px-1">
+              <p class="font-display text-xl font-semibold text-[var(--color-espresso)] group-hover:text-[var(--color-rose-700)]">
+                {item.title}
+              </p>
+              <span class="text-xs font-medium text-[var(--color-cocoa)]">
+                {item.category}
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Google Rating & Studio Recognition -->
+  <section class="py-12 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6" data-reveal>
+      <div class="rounded-3xl border border-[var(--color-blush-200)] bg-[var(--color-blush-50)]/60 p-6 sm:p-10">
+        <div class="grid items-center gap-6 md:grid-cols-12">
+          <div class="flex flex-col gap-5 sm:flex-row sm:items-center md:col-span-8">
+            <div class="flex shrink-0 flex-col items-center justify-center rounded-2xl border border-[var(--color-blush-200)] bg-white px-5 py-4 text-center">
+              <span class="font-display text-4xl leading-none font-bold text-[var(--color-espresso)] sm:text-5xl">
+                {content.business.rating.toFixed(1)}
+              </span>
+              <span class="mt-1.5 text-xs tracking-widest text-[var(--color-rose-600)]" aria-label="5 out of 5 stars">
+                ★★★★★
+              </span>
+              <span class="mt-1 text-[11px] font-medium text-[var(--color-cocoa)]">
+                {content.business.reviewCount} reviews
+              </span>
+            </div>
+
+            <div class="space-y-3">
+              <h2 class="text-2xl font-bold text-[var(--color-espresso)] sm:text-3xl">
+                {content.home.reviews.heading}
+              </h2>
+              <p class="max-w-lg text-sm leading-relaxed text-[var(--color-cocoa)] sm:text-base">
+                {content.home.reviews.summary}
+              </p>
+              <div>
+                <a
+                  href={content.business.googleBusinessUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="interactive-lift inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[var(--color-blush-200)] bg-white px-5 py-2 text-sm font-semibold text-[var(--color-espresso)] hover:border-[var(--color-rose-500)] hover:bg-[var(--color-blush-50)]"
+                >
+                  <span>{content.home.reviews.ctaLabel}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {content.home.reviews.studioImage && (
+            <div class="md:col-span-4">
+              <div class="overflow-hidden rounded-2xl border border-[var(--color-blush-200)] bg-white">
+                <img
+                  src={content.home.reviews.studioImage.src}
+                  alt={content.home.reviews.studioImage.alt}
+                  width="600"
+                  height="600"
+                  loading="lazy"
+                  class="aspect-[4/3] w-full object-cover object-top"
+                />
+              </div>
+            </div>
+          )}
+        </div>
+
+        {content.home.reviews.items.length > 0 && (
+          <div class="mt-8 grid gap-4 border-t border-[var(--color-blush-200)]/70 pt-6 sm:grid-cols-2 lg:grid-cols-3">
+            {content.home.reviews.items.map((review: { author: string; text: string }) => (
+              <blockquote class="rounded-2xl border border-[var(--color-blush-200)]/80 bg-white p-5">
+                <p class="text-sm leading-relaxed text-[var(--color-cocoa)]">"{review.text}"</p>
+                <footer class="mt-3 text-xs font-semibold text-[var(--color-espresso)]">
+                  — {review.author}
+                </footer>
+              </blockquote>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit & Map -->
+  <section class="py-14 sm:py-20">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center" data-reveal>
+      <div class="space-y-6 lg:col-span-5">
+        <div class="space-y-2">
+          <h2 class="text-3xl font-bold text-[var(--color-espresso)] sm:text-4xl">
+            {content.home.visit.heading}
+          </h2>
+          <p class="text-sm text-[var(--color-cocoa)] sm:text-base">
+            {content.home.visit.note}
+          </p>
+        </div>
+
+        <dl class="space-y-4 border-t border-[var(--color-blush-200)]/70 pt-5 text-sm">
+          <div>
+            <dt class="text-xs font-bold tracking-wider uppercase text-[var(--color-rose-700)]">
+              {content.home.visit.addressLabel}
+            </dt>
+            <dd class="mt-1 text-[var(--color-espresso)]">
+              {content.business.address}
+            </dd>
+          </div>
+          <div>
+            <dt class="text-xs font-bold tracking-wider uppercase text-[var(--color-rose-700)]">
+              {content.home.visit.hoursLabel}
+            </dt>
+            <dd class="mt-1 flex items-center gap-2 text-[var(--color-espresso)]">
+              <span>{content.business.hours}</span>
+              <span class="rounded-full bg-[var(--color-blush-100)] px-2.5 py-0.5 text-xs font-semibold text-[var(--color-rose-700)]">
+                <span
+                  data-open-status
+                  data-open-label={content.ui.openNowLabel}
+                  data-closed-label={content.ui.closedNowLabel}
+                >
+                  {content.ui.openNowLabel}
+                </span>
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt class="text-xs font-bold tracking-wider uppercase text-[var(--color-rose-700)]">
+              {content.home.visit.paymentsLabel}
+            </dt>
+            <dd class="mt-1 text-[var(--color-cocoa)]">
+              {content.business.payments.join(', ')}
+            </dd>
+          </div>
+        </dl>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a
+            href={content.business.directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="directions_home"
+            class="interactive-lift inline-flex min-h-[44px] items-center justify-center rounded-full bg-[var(--color-espresso)] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[var(--color-rose-700)]"
+          >
+            {content.ui.directionsLabel}
+          </a>
+          <a
+            href={content.business.phoneHref}
+            data-track="call_home"
+            class="interactive-lift inline-flex min-h-[44px] items-center justify-center rounded-full border border-[var(--color-blush-200)] bg-white px-6 py-2.5 text-sm font-semibold text-[var(--color-espresso)] hover:bg-[var(--color-blush-50)]"
+          >
+            {content.ui.callLabel}
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="overflow-hidden rounded-3xl border border-[var(--color-blush-200)] bg-[var(--color-blush-50)]">
+          <iframe
+            title={`Map to ${content.business.name} at ${content.business.landmark}`}
+            src={mapEmbedUrl}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            class="h-72 w-full border-0 sm:h-96"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,181 @@
+---
+import '../styles/global.css';
+import content from '../data/content.json';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import StickyWhatsAppBar from '../components/StickyWhatsAppBar.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const currentPath = Astro.url.pathname;
+const pageTitle = content.seo.titleTemplate.replace('%s', title);
+const canonicalUrl = new URL(currentPath, Astro.site ?? 'https://bignails.pages.dev').toString();
+const ogImageUrl = new URL(content.seo.ogImage, Astro.site ?? 'https://bignails.pages.dev').toString();
+
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'NailSalon',
+  name: content.business.fullName,
+  url: Astro.site?.toString() ?? 'https://bignails.pages.dev',
+  telephone: content.business.phone,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: content.business.streetAddress,
+    addressLocality: content.business.city,
+    addressRegion: content.business.state,
+    postalCode: content.business.postalCode,
+    addressCountry: content.business.country,
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+        'Sunday',
+      ],
+      opens: '10:00',
+      closes: '22:00',
+    },
+  ],
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: content.business.rating,
+    reviewCount: content.business.reviewCount,
+  },
+  paymentAccepted: content.business.payments.join(', '),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph / WhatsApp link preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- LocalBusiness Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+
+    {content.analytics.gaMeasurementId && (
+      <>
+        <script
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${content.analytics.gaMeasurementId}`}
+        />
+        <script
+          is:inline
+          define:vars={{ gaId: content.analytics.gaMeasurementId }}
+        >
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            window.dataLayer.push(arguments);
+          }
+          gtag('js', new Date());
+          gtag('config', gaId);
+        </script>
+      </>
+    )}
+  </head>
+  <body>
+    <Header currentPath={currentPath} />
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+    <StickyWhatsAppBar />
+
+    <script>
+      // Conditional Popover API polyfill only when native support is missing
+      if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+        import('@oddbird/popover-polyfill');
+      }
+
+      // Smooth scroll-reveal for elements marked [data-reveal]
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealEls = document.querySelectorAll('[data-reveal]');
+      if (!prefersReduced && revealEls.length > 0 && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('reveal-ready');
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
+        );
+        revealEls.forEach((el) => io.observe(el));
+      }
+
+      // Live "Open now" / "Closed now" indicator in Asia/Kolkata (10:00 - 22:00)
+      function updateOpenNowBadges() {
+        const badges = document.querySelectorAll('[data-open-status]');
+        if (badges.length === 0) return;
+
+        const now = new Date();
+        const istHourStr = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Kolkata',
+          hour: 'numeric',
+          hour12: false,
+        }).format(now);
+        const hour = Number.parseInt(istHourStr, 10);
+        const isOpen = hour >= 10 && hour < 22;
+
+        badges.forEach((badge) => {
+          const openLabel = badge.getAttribute('data-open-label') || 'Open now';
+          const closedLabel = badge.getAttribute('data-closed-label') || 'Closed now';
+          badge.textContent = isOpen ? openLabel : closedLabel;
+          badge.setAttribute('data-is-open', String(isOpen));
+        });
+      }
+      updateOpenNowBadges();
+
+      // Track WhatsApp, Call, and Directions clicks
+      document.addEventListener('click', (event) => {
+        const target = (event.target as Element | null)?.closest('[data-track]');
+        if (!target) return;
+        const action = target.getAttribute('data-track');
+        if (!action) return;
+
+        if (typeof (window as unknown as { gtag?: Function }).gtag === 'function') {
+          (window as unknown as { gtag: Function }).gtag('event', 'cta_click', {
+            event_category: 'engagement',
+            event_label: action,
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
